@@ -1,20 +1,5 @@
-#include <string>
-#include <memory>
-#include <iostream>
-#include <fstream>
-#include <unordered_set>
-
-#include <llvm/IR/LLVMContext.h>
-#include <llvm/IR/Module.h>
-#include <llvm/Bitcode/BitcodeReader.h>
-#include <llvm/Support/MemoryBuffer.h>
-#include <llvm/ADT/Twine.h>
-#include <llvm/IR/Instructions.h>
-#include <llvm/Support/Casting.h>
-#include <llvm/Support/raw_ostream.h>
-
-#include <cstdint>
-#include <iostream>
+#include "include_llvm_headers.h"
+#include "include_headers.h""
 
 #ifndef FEATURE_STATS_H
 #define FEATURE_STATS_H
@@ -74,6 +59,34 @@ public:
             << numFunctions << "," << numBasicBlocks << "," << numInstructions << ","
             << numFloatOps << "," << numIntOps << "," << numLoopOps << "," << numLoops << "\n";
     }
+    std::unordered_map<std::string, int> toMap(){    
+             std::unordered_map<std::string, int> out;
+             out["problemDataSize"] = static_cast<int>(problemDataSize);         
+             out["numReturnInsts"] = static_cast<int>(numReturnInsts);         
+             out["numBranchInsts"] = static_cast<int>(numBranchInsts);          
+             out["numMemAllocations"] = static_cast<int>(numMemAllocations);  
+             out["numMemLoads"] = static_cast<int>(numMemLoads);  
+             out["numMemStores"] = static_cast<int>(numMemStores);   
+             out["numFloatMults"] = static_cast<int>(numFloatMults); 
+             out["numIntMults"] = static_cast<int>(numIntMults);      
+             out["numFloatDivs"] = static_cast<int>(numFloatDivs);     
+             out["numIntDivs"] = static_cast<int>(numIntDivs);     
+             out["numConditionChecks"] = static_cast<int>(numConditionChecks);
+             out["numFloatAdds"] = static_cast<int>(numFloatAdds);
+             out["numIntAdds"] = static_cast<int>(numIntAdds);
+             out["numFloatSubs"] = static_cast<int>(numFloatSubs);
+             out["numIntSubs"] = static_cast<int>(numIntSubs);
+             out["numFunctionCalls"] = static_cast<int>(numFunctionCalls);
+             out["numFunctions"] = static_cast<int>(numFunctions);
+             out["numBasicBlocks"] = static_cast<int>(numBasicBlocks); 
+             out["numInstructions"] = static_cast<int>(numInstructions); 
+             out["numFloatOps"] = static_cast<int>(numFloatOps);
+             out["numIntOps"] = static_cast<int>(numIntOps);
+             out["numLoopOps"] = static_cast<int>(numLoopOps);
+             out["numLoops"] = static_cast<int>(numLoops);
+ 
+             return out;
+         }
 };
 
 #endif
