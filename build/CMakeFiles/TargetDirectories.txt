@@ -1,0 +1,11 @@
+/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/build/CMakeFiles/intrinsics_gen.dir
+/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/build/CMakeFiles/vt_gen.dir
+/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/build/CMakeFiles/omp_gen.dir
+/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/build/CMakeFiles/acc_gen.dir
+/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/build/CMakeFiles/target_parser_gen.dir
+/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/build/CMakeFiles/oclFeatureExt.dir
+/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/build/CMakeFiles/gen_bc.dir
+/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/build/CMakeFiles/gen_ll.dir
+/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/build/CMakeFiles/gen_kernels.dir
+/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/build/CMakeFiles/edit_cache.dir
+/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/build/CMakeFiles/rebuild_cache.dir

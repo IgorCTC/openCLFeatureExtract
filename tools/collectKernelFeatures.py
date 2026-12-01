@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
-
+# 
 import fnmatch
 import os
 import sys
 import subprocess
 import csv
 import argparse
-
-# TODO generate temporary files in temporary dir
 
 parser = argparse.ArgumentParser(description='Collect static kernel features for cl kernel files.')
 
@@ -17,7 +15,6 @@ parser.add_argument("-l", "--libclcHome", type=str, help="Home directory of libc
 
 args = parser.parse_args()
 
-
 srcDir = args.dataPath
 
 kernels = []
@@ -25,15 +22,17 @@ for root, dirnames, filenames in os.walk(srcDir):
     for filename in fnmatch.filter(filenames, '*.cl'):
         kernels.append(os.path.join(root, filename))
 
-
 print("Kernels found: ")
 print(*kernels, sep="\n")
 
+PROJECT_DIR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+BUILD_DIR   = os.path.join(PROJECT_DIR, "build")
+
+
 BITCODE_OUT = "temp/out.bc"
 FEATURE_OUT = "temp/feature_out.csv"
-COMPILE_CMD = ("clang -include %s -include " + args.libclcHome + "/generic/include/clc/clc.h "
-"-I " + args.libclcHome + "/generic/include/ -DBLOCK_SIZE=16 -Dcl_clang_storage_class_specifiers %s "
-"-o %s -emit-llvm -c -O3 -x cl -w")
+OPENCL_INCLUDE = os.path.abspath(os.path.join(args.libclcHome, "generic/include/clc/clc.h"))
+LIBDIR         = os.path.abspath(os.path.join(args.libclcHome, "generic/include"))
 
 KERNEL_HEADER_FILE = "temp/kernel.h"
 KERNEL_HEADER = """
@@ -46,35 +45,66 @@ KERNEL_HEADER = """
 #endif
 """
 
+CLANG_EXTRA_ARGS = "-w"
+def cmake_configure_for_kernel(kernel_path, bc_out_path):
+    cmake_cmd = [
+        "cmake",
+        "-S", PROJECT_DIR,
+        "-B", BUILD_DIR,
+        f"-DINPUT_PATH={os.path.abspath(kernel_path)}",
+        f"-DBC_PATH={os.path.abspath(bc_out_path)}",
+        f"-DLL_PATH=",
+        f"-DOPENCL_INCLUDE={OPENCL_INCLUDE}",
+        f"-DLIBDIR={LIBDIR}",
+        f"-DFILE_PATH=",
+        f"-DMACRO_DEP=",
+        f"-DDREAL_TYPE=",                        
+        f"-DEXTRA_INCLUDES=",
+        f"-DCLANG_EXTRA_ARGS={CLANG_EXTRA_ARGS}",
+    ]
+    print("\n\n############################### CONFIGURING:\n" + " ".join(cmake_cmd) + "\n################################")
+    subprocess.run(cmake_cmd, check=True)
+
+
+def make_compile_kernel():
+    make_cmd = ["make", "-C", BUILD_DIR, "gen_bc"]
+    print("\n\n############################### COMPILING:\n" + " ".join(make_cmd) + "\n################################")
+    subprocess.run(make_cmd, check=True)
+
+
 with open(KERNEL_HEADER_FILE, 'w') as f:
     f.write(KERNEL_HEADER)
 
 features = dict()
 feature_head = None
+
 for kernel in kernels:
-    cmd = COMPILE_CMD % (KERNEL_HEADER_FILE, kernel, BITCODE_OUT)
-    print("\n\n############################### COMPILING:\n" + cmd + "\n################################")
-    p = subprocess.Popen(cmd, stderr=subprocess.STDOUT, shell=True)
-    p.wait()
-
-    cmd = "./src/oclFeatureExt.out -f ./temp/out.bc -o %s" % (FEATURE_OUT)
-    print("\n\n######################## GETTING FEATURES:\n" + cmd + "\n################################")
-    p = subprocess.Popen(cmd, stderr=subprocess.STDOUT, shell=True)
-    p.wait()
-  
-    with open(FEATURE_OUT, 'r') as csvfile:
-        csvreader = csv.reader(csvfile)
-
-        header = True
-        for row in csvreader:
-            if header:
-                header = False
-                if feature_head == None: feature_head = ['kernel'] + row
-                continue
-
-            features[kernel] = [kernel] + row
-
-
+    cmake_configure_for_kernel(kernel, BITCODE_OUT)
+    try:
+        make_compile_kernel()
+        cmd = "./src/oclFeatureExt.out -f %s -o %s" % (BITCODE_OUT, FEATURE_OUT)
+        print("\n\n######################## GETTING FEATURES:\n" + cmd + "\n################################")
+        p = subprocess.Popen(cmd, stderr=subprocess.STDOUT, shell=True)
+        p.wait()
+    
+        with open(FEATURE_OUT, 'r') as csvfile:
+            csvreader = csv.reader(csvfile)
+    
+            header = True
+            for row in csvreader:
+                if header:
+                    header = False
+                    if feature_head is None:
+                        feature_head = ['kernel'] + row
+                    continue
+    
+                features[kernel] = [kernel] + row
+    except:
+        print(f"Erro de compilação para o arquivo {kernel}")
+        os.remove(BITCODE_OUT)
+        os.remove(FEATURE_OUT)
+        os.remove(KERNEL_HEADER_FILE)
+        
 print("\n\n############################### CLEANUP ################################")
 os.remove(BITCODE_OUT)
 os.remove(FEATURE_OUT)
@@ -85,12 +115,8 @@ print("\n\n####################### SAVING FEATURES #############################
 with open(args.outputFile, 'w') as f:
     writer = csv.writer(f)
     writer.writerow(feature_head)
-    
+
     for name, values in features.items():
         writer.writerow(values)
 
 print(str(len(features)) + " feature vectors written to: " + args.outputFile)
-
-
-
-

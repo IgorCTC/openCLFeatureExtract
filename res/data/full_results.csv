@@ -1,6 +1,11 @@
 kernel,Problem_Data_Size,Return_Instructions,Branch_Instructions,Memory_Allocations,Memory_Loads,Memory_Stores,Float_Multiplications,Integer_Multiplications,Float_Divisions,Integer_Divisions,Condition_Checks,Float_Additions,Integer_Additions,Float_Subtractions,Integer_Subtractions,Function_Calls,Functions,Blocks_of_Instructions,Instructions,Float_Operations,Integer_Operations,Loop_Operation,Loops
-res/Kernels/tor_ord.cl,1024,9,58,7,79,89,238,14,202,10,44,193,21,26,4,194,9,67,529,1017,75,0,0
-res/Kernels/stencil2d.cl,1024,6,54,0,34,6,4,4,0,4,46,20,28,0,4,56,6,60,88,42,70,0,0
-res/Kernels/his.cl,1024,5,459,2,384,340,35,40,28,10,32,15,58,17,131,66,5,464,1101,326,280,0,0
-res/Kernels/stencil1d.cl,1024,2,10,0,8,2,0,0,2,0,6,4,6,0,0,2,2,12,18,8,12,0,0
-res/Kernels/multi_kernel.cl,1024,6,20,0,12,6,6,0,0,0,14,0,12,4,0,8,6,26,32,14,22,0,0
+res/Kernels/great-opencl-examples/hello_world/hello_world.cl,1024,2,0,0,0,6,0,0,0,0,0,0,0,0,0,0,2,2,4,0,0,0,0
+res/Kernels/great-opencl-examples/image_filtering/image_filtering.cl,1024,6,50,0,36,8,0,34,0,2,50,0,46,0,38,48,6,56,222,28,248,0,0
+res/Kernels/great-opencl-examples/array_addition/array_addition.cl,1024,2,0,0,4,2,0,0,0,0,0,0,2,0,0,2,2,2,6,0,2,0,0
+res/Kernels/great-opencl-examples/matrix_multiplication/matrix_multiplication.cl,1024,2,18,0,28,2,0,28,0,0,18,0,32,0,2,6,2,20,74,0,102,0,0
+res/Kernels/great-opencl-examples/cached_matrix_multiplication/cached_matrix_multiplication.cl,1024,2,6,0,68,6,0,38,0,0,4,0,42,0,0,12,2,8,100,0,102,0,0
+res/Kernels/harmony_examples/tor_ord.cl,1024,9,58,7,73,90,177,14,129,10,44,157,21,26,4,172,9,67,769,1091,75,0,0
+res/Kernels/harmony_examples/stencil2d.cl,1024,6,54,0,34,6,4,4,0,4,46,20,28,0,4,56,6,60,88,42,70,0,0
+res/Kernels/harmony_examples/his.cl,1024,5,459,2,381,340,35,40,25,10,32,15,58,14,131,66,5,464,1110,332,280,0,0
+res/Kernels/harmony_examples/stencil1d.cl,1024,2,10,0,8,2,0,0,2,0,6,4,6,0,0,2,2,12,18,8,12,0,0
+res/Kernels/harmony_examples/multi_kernel.cl,1024,6,20,0,12,6,6,0,0,0,14,0,12,4,0,8,6,26,32,14,22,0,0

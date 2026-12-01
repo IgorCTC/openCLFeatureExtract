@@ -1,30 +1,38 @@
 # OpenCL Kernel Static Feature Extractor
 
-This program can extract static code features such as *number of basic blocks* or *number of compute operations* from LLVM bitcode. When I originally put this together, my intend was to collect static code features of multiple OpenCL kernels to generate training data for machine learning models.
+This program can extract static code features such as *number of basic blocks* or *number of compute operations* from LLVM bitcode. the intend of this fork is to optimize the collection of static code features of multiple OpenCL kernels to generate training data for machine learning models.
 
 ## Feature Extraction Approach
 
 Rather than walking the abstract syntax tree of an OpenCL kernel to collect feature statistics, this program uses *llvm's* C frontend *clang* to translate an OpenCL C file into llvm [bit code](http://llvm.org/docs/BitCodeFormat.html). With *llvm's* [bit code reader API](https://llvm.org/doxygen/BitcodeReader_8h.html) the generated code is then parsed and evaluated.
 
-#### Extracted Features
+#### Extracted Features (23)
+* Problem Data Size
+* Return Instructions
+* Branch Instructions
+* Memory Allocations
+* Memory Loads
+* Memory Stores
+* Float Multiplications
+* Integer Multiplications
+* Float Divisions
+* Integer Divisions
+* Condition Checks
+* Float Additions
+* Integer Additions
+* Float Subtracions
+* Function Calls
 * Functions
-* Basic Blocks
-* Binary Operations
-* Bitwise Binary Operations
-* Vector Operations
-* Aggregate Operations
-* Memory Load Operations
-* Memory Store Operations
-* Other Operations
-* Global Memory Accesses
-* Local Memory Accesses
-* Private Memory Accesses
-* Total Operations
+* Blocks of Instructions
+* Total Instructions
+* Total Float Operations
+* Total Integer Operations
+* Loop Operations
+* Loops
 
 #### Detailed Steps
 
 1. Get OpenCL C kernel file (.cl) from target program.
-
 2. Instrument kernel file with necessary macros to mark global and local memory accesses.
 
     ```
@@ -33,7 +41,14 @@ Rather than walking the abstract syntax tree of an OpenCL kernel to collect feat
     int get_global_id(int index);
     ```
 
-3. Compile the kernel to llvm bit code using clang and [libclc](https://github.com/llvm-mirror/libclc) header files (pull submodule ```extern/libclc```). This project was tested for llvm 10 and clang version 10.0.1.
+- Kernels must be provided inside the res/Kernels folder
+## Compilation
+### Script
+3. Simply run the `exec.sh <kernel name>` script for extracting from one kernel, or the `get_full_resuls.sh` script for extracting all kernels along the project using the python script collectKernelFeatures, Both Executions rely on CMakeLists and Makefile 
+- Results are stored in res/data
+
+### Manual
+4. Compile the kernel to llvm bit code using clang and [libclc](https://github.com/llvm-mirror/libclc) header files (pull submodule ```extern/libclc```). This project was tested for llvm 10 and clang version 10.0.1.
 
     LLVM Bitcode:
     
@@ -49,15 +64,15 @@ Rather than walking the abstract syntax tree of an OpenCL kernel to collect feat
     $ clang -include ../../extern/libclc/generic/include/clc/clc.h -I ../../extern/libclc/generic/include/ -DBLOCK_SIZE=16 -Dcl_clang_storage_class_specifiers nw.cl -o nw.ll -emit-llvm -S -O3 -x cl
     ```
     
-4. Use LLVM bitcode reader to parse LLVM bc file and extract features using library calls.
+5. Use LLVM bitcode reader to parse LLVM bc file and extract features using library calls.
 
 #### Example
 
-1. Build the feature extractor with make (make sure required llvm binaries are in search path)
+- Build the feature extractor with make (make sure required llvm binaries are in search path)
 
     ``` $ make ```
 
-2. Execute it
+- Execute it
     ```
     $ ./oclFeatureExt.out -f ./res/kernelSample/nw.bc -o features.csv
     Bitcode file loaded: ./res/kernelSample/nw.bc
@@ -83,10 +98,3 @@ Rather than walking the abstract syntax tree of an OpenCL kernel to collect feat
     
     Writing to file: features.csv
     ```
- 
-## Python script to find and evaluate multiple kernels
-Features are extracted from all kernels found in a subdirectory by running the provided tool after building the feature extractor with make.
-
-```
-$ ./tools/collectKernelFeatures.py -d ./res -o ./staticKernelFeatures.csv -l extern/libclc
-```
