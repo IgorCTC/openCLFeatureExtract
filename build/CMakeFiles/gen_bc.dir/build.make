@@ -66,14 +66,19 @@ include CMakeFiles/gen_bc.dir/compiler_depend.make
 # Include the progress variables for this target.
 include CMakeFiles/gen_bc.dir/progress.make
 
-CMakeFiles/gen_bc:
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Gerando /mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/temp/out.bc"
-	clang -x cl -include /mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/extern/libclc/generic/include/clc/clc.h -I /mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/extern/libclc/generic/include -DBLOCK_SIZE=16 -Dcl_clang_storage_class_specifiers -w /mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/res/Kernels/harmony_examples/multi_kernel.cl -o /mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/temp/out.bc -emit-llvm -c -O3
+CMakeFiles/gen_bc: /mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/temp/out.bc
+
+/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/temp/out.bc: /mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/res/Kernels/harmony_examples/multi_kernel.cl
+/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/temp/out.bc: /mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/extern/libclc/generic/include/clc/clc.h
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Gerando bitcode: /mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/temp/out.bc"
+	/usr/bin/cmake -E make_directory /mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/temp
+	/usr/bin/clang -x cl -include /mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/extern/libclc/generic/include/clc/clc.h -I /mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/extern/libclc/generic/include -DOPENCL_VERSION -DREAL=float -DBLOCK_SIZE=16 -Dcl_clang_storage_class_specifiers -w /mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/res/Kernels/harmony_examples/multi_kernel.cl -o /mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/temp/out.bc -emit-llvm -c -O3
 
 CMakeFiles/gen_bc.dir/codegen:
 .PHONY : CMakeFiles/gen_bc.dir/codegen
 
 gen_bc: CMakeFiles/gen_bc
+gen_bc: /mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/temp/out.bc
 gen_bc: CMakeFiles/gen_bc.dir/build.make
 .PHONY : gen_bc
 

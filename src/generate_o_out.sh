@@ -1,0 +1,2 @@
+g++ -Wall -std=c++17 -Iinclude $(llvm-config --cxxflags) -fexceptions src/oclFeatureExt.cpp -o src/oclFeatureExt.out $(llvm-config --ldflags --libs core irreader support analysis --system-libs)
+g++ -Wall -std=c++17 -Iinclude $(llvm-config --cxxflags) -fexceptions src/oclFeatureExt.cpp -o src/oclFeatureExt.o $(llvm-config --ldflags --libs core irreader support analysis --system-libs)

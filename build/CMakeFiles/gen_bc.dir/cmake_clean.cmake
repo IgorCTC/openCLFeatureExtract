@@ -1,4 +1,5 @@
 file(REMOVE_RECURSE
+  "/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/temp/out.bc"
   "CMakeFiles/gen_bc"
 )
 

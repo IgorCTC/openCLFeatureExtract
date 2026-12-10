@@ -14,11 +14,14 @@
 # EXTERNAL cache entries
 ########################
 
-//Caminho do .bc de saída
-BC_PATH:STRING=/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/temp/out.bc
+//No help, variable specified on the command line.
+BC_PATH:UNINITIALIZED=/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/temp/out.bc
 
-//Flags extras do clang (ex.: -w)
-CLANG_EXTRA_ARGS:STRING=-w
+//Path to a program.
+CLANG_EXECUTABLE:FILEPATH=/usr/bin/clang
+
+//No help, variable specified on the command line.
+CLANG_EXTRA_ARGS:UNINITIALIZED=-w
 
 //Path to a program.
 CMAKE_ADDR2LINE:FILEPATH=/usr/bin/addr2line
@@ -245,11 +248,20 @@ FFI_STATIC_LIBRARIES:FILEPATH=FFI_STATIC_LIBRARIES-NOTFOUND
 //Diretório específico do kernel
 FILE_PATH:STRING=
 
-//Caminho do .cl de entrada
-INPUT_PATH:STRING=/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/res/Kernels/harmony_examples/multi_kernel.cl
+//No help, variable specified on the command line.
+INPUT_PATH:UNINITIALIZED=/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/res/Kernels/harmony_examples/multi_kernel.cl
 
-//Diretório de includes do libclc
-LIBDIR:STRING=/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/extern/libclc/generic/include
+//Macros separadas por ';'. Ex.: REAL=float;OPENCL_VERSION;DIM=3
+KERNEL_DEFINITIONS:STRING=OPENCL_VERSION;REAL=float;BLOCK_SIZE=16
+
+//Headers incluídos compulsoriamente (-include)
+KERNEL_FORCE_INCLUDES:STRING=
+
+//Diretórios de include (-I) para os kernels
+KERNEL_INCLUDE_DIRS:STRING=
+
+//No help, variable specified on the command line.
+LIBDIR:UNINITIALIZED=/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/extern/libclc/generic/include
 
 //Path to a file.
 LIBXML2_INCLUDE_DIR:PATH=/usr/include/libxml2
@@ -266,8 +278,8 @@ LIBXML2_XMLLINT_EXECUTABLE:FILEPATH=/usr/bin/xmllint
 //The directory containing a CMake configuration file for LLVM.
 LLVM_DIR:PATH=/usr/lib64/cmake/llvm
 
-//Caminho do .ll de saída
-LL_PATH:STRING=
+//No help, variable specified on the command line.
+LL_PATH:UNINITIALIZED=
 
 //Path to a file.
 LibEdit_INCLUDE_DIRS:PATH=/usr/include
@@ -278,14 +290,35 @@ LibEdit_LIBRARIES:FILEPATH=/usr/lib64/libedit.so
 //Macro opcional (-D<MACRO_DEP>)
 MACRO_DEP:STRING=
 
-//Cabeçalho clc.h do libclc
-OPENCL_INCLUDE:STRING=/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/extern/libclc/generic/include/clc/clc.h
+//Valor padrão da macro BLOCK_SIZE
+OPENCL_BLOCK_SIZE:STRING=16
+
+//No help, variable specified on the command line.
+OPENCL_INCLUDE:UNINITIALIZED=/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/extern/libclc/generic/include/clc/clc.h
+
+//Nível de otimização do clang para gerar .bc/.ll
+OPENCL_OPT_LEVEL:STRING=3
+
+//Padrão OpenCL, por exemplo CL1.2 ou CL2.0
+OPENCL_STD:STRING=
+
+//Tripla alvo do clang, por exemplo spir64
+OPENCL_TARGET_TRIPLE:STRING=
 
 //Arguments to supply to pkg-config
 PKG_CONFIG_ARGN:STRING=
 
 //pkg-config executable
 PKG_CONFIG_EXECUTABLE:FILEPATH=/usr/bin/pkg-config
+
+//Value Computed by CMake
+Project_BINARY_DIR:STATIC=/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/build
+
+//Value Computed by CMake
+Project_IS_TOP_LEVEL:STATIC=ON
+
+//Value Computed by CMake
+Project_SOURCE_DIR:STATIC=/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract
 
 //Path to a file.
 ZLIB_INCLUDE_DIR:PATH=/usr/include

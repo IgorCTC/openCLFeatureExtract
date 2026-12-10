@@ -6,5 +6,5 @@ CXX_DEFINES = -DDEBUG -D_GLIBCXX_USE_CXX11_ABI=1 -D_GNU_SOURCE -D__STDC_CONSTANT
 
 CXX_INCLUDES = -I/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/include
 
-CXX_FLAGS = -std=c++17 -g -Wall -fexceptions
+CXX_FLAGS = -std=c++17 -g -Wall -fexceptions -Wextra -Werror=return-type
 

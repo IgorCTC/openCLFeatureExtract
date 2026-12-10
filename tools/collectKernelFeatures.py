@@ -47,6 +47,12 @@ KERNEL_HEADER = """
 
 CLANG_EXTRA_ARGS = "-w"
 def cmake_configure_for_kernel(kernel_path, bc_out_path):
+    kernel_definitions = [
+        "OPENCL_VERSION",
+        "REAL=float",
+        "BLOCK_SIZE=16",
+    ]
+    
     cmake_cmd = [
         "cmake",
         "-S", PROJECT_DIR,
@@ -56,10 +62,7 @@ def cmake_configure_for_kernel(kernel_path, bc_out_path):
         f"-DLL_PATH=",
         f"-DOPENCL_INCLUDE={OPENCL_INCLUDE}",
         f"-DLIBDIR={LIBDIR}",
-        f"-DFILE_PATH=",
-        f"-DMACRO_DEP=",
-        f"-DDREAL_TYPE=",                        
-        f"-DEXTRA_INCLUDES=",
+        f"-DKERNEL_DEFINITIONS={';'.join(kernel_definitions)}",
         f"-DCLANG_EXTRA_ARGS={CLANG_EXTRA_ARGS}",
     ]
     print("\n\n############################### CONFIGURING:\n" + " ".join(cmake_cmd) + "\n################################")
@@ -71,8 +74,8 @@ def make_compile_kernel():
     print("\n\n############################### COMPILING:\n" + " ".join(make_cmd) + "\n################################")
     subprocess.run(make_cmd, check=True)
 
-
-with open(KERNEL_HEADER_FILE, 'w') as f:
+with open(KERNEL_HEADER_FILE, 'a+') as f:
+    f.seek(0);
     f.write(KERNEL_HEADER)
 
 features = dict()
@@ -86,12 +89,15 @@ for kernel in kernels:
         print("\n\n######################## GETTING FEATURES:\n" + cmd + "\n################################")
         p = subprocess.Popen(cmd, stderr=subprocess.STDOUT, shell=True)
         p.wait()
-    
-        with open(FEATURE_OUT, 'r') as csvfile:
+        
+        with open(FEATURE_OUT, 'a+') as csvfile:
+            csvfile.seek(0);
             csvreader = csv.reader(csvfile)
+            print("LEU O CSVREADER")
     
             header = True
             for row in csvreader:
+                print("ENTROU CSVREADER")
                 if header:
                     header = False
                     if feature_head is None:
@@ -114,9 +120,11 @@ print("\n\n####################### SAVING FEATURES #############################
 
 with open(args.outputFile, 'w') as f:
     writer = csv.writer(f)
-    writer.writerow(feature_head)
-
-    for name, values in features.items():
+    if feature_head is not None:
+        writer.writerow(feature_head)
+    else:
+        print("feature_head tá como none não escreveu")
+    for values in features.values():
         writer.writerow(values)
 
 print(str(len(features)) + " feature vectors written to: " + args.outputFile)

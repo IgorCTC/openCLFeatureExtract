@@ -1,15 +1,35 @@
 #include "../include/ExtractorAPI.h"
+#include "../include/util.h"
+#include <filesystem>
+
+#ifndef OCLFE_SUPPRESS_KERNEL_WARNINGS
+#define OCLFE_SUPPRESS_KERNEL_WARNINGS 0
+#endif
 
 using namespace std;
 namespace fs = std::filesystem;
 
+static bool defaultSuppressWarnings() {
+    if (const char* e = std::getenv("OCLFE_SUPPRESS_WARNINGS")) {
+        const std::string v(e);
+        return !(v == "0" || v == "off" || v == "false");
+    }
+    return OCLFE_SUPPRESS_KERNEL_WARNINGS != 0;
+}
+
 std::vector<std::string> makeClangArgs(
     const fs::path& inc,
     const fs::path& clPath,
-    const std::string& clangBin
+    const std::string& clangBin,
+    bool suppressWarnings
 ){
-    return {
-        clangBin,
+    std::vector<std::string> args{ clangBin };
+    if (suppressWarnings) {
+        args.push_back("-w");
+        args.push_back("-fno-diagnostics-color");
+    }
+    
+    const std::vector<std::string> rest{
         "-include", (inc / "clc/clc.h").string(),
         "-I",       inc.string(),
         "-x", "cl",
@@ -19,6 +39,8 @@ std::vector<std::string> makeClangArgs(
         "-o", "-",
         "-emit-llvm", "-c", "-O3",
     };
+    args.insert(args.end(), rest.begin(), rest.end());
+    return args;
 }
 
 std::vector<char*> toArgv(std::vector<std::string>& args) {
@@ -33,13 +55,14 @@ extern char** environ;
 std::string compileToBitcode(
     const fs::path& libclc,
     const std::string& clFile,
-    const std::string& clangBin = "clang"
+    const std::string& clangBin = "clang",
+    bool suppressWarnings=defaultSuppressWarnings()
     ){
     fs::path inc    = fs::absolute(libclc) / "generic" / "include";
     fs::path clPath = fs::absolute(clFile);
     if (!fs::exists(clPath)) { std::cerr << "Arquivo não encontrado: " << clPath << "\n"; return ""; }
 
-    auto args = makeClangArgs(inc, clPath, clangBin);
+    auto args = makeClangArgs(inc, clPath, clangBin,suppressWarnings);
     auto argv = toArgv(args);
 
     int pipefd[2];
@@ -88,34 +111,93 @@ std::string resolveClangBin() {
     return "clang";
 }
 
-int main(int argc, char* argv[]) {
-    if (argc < 3) {
-        std::cerr << "Uso: " << argv[0]<< " <pasta_libclc> <arquivo.cl> [problem_size]\n";
-        return 1;
-    }
-    
-    fs::path libclc = argv[1];
-    std::string clFile = argv[2];
-    uint64_t problemSize = (argc >= 4) ? std::stoull(argv[3]) : 1024;
-
+int extract_file(fs::path libclc,
+                  fs::path clPath,
+                  uint64_t problemSize,
+                  bool write_result = false,
+                  fs::path output_dir = fs::absolute("."),
+                  bool suppressWarnings = defaultSuppressWarnings()
+)
+{
     auto start = chrono::high_resolution_clock::now();
+    std::string clFile = clPath.string();
+    
     string bitcode_runtime = compileToBitcode(libclc, clFile, resolveClangBin());
     if (bitcode_runtime.empty()) {
         std::cerr << "Falha na compilação para bitcode\n";
         return 1;
     }
-    std::unordered_map<string, int> extracted = oclfe::extractFeaturesMapFromBitcode(bitcode_runtime, problemSize);    
-    auto end = chrono::high_resolution_clock::now();
-    auto time = chrono::duration_cast<chrono::milliseconds>(end-start);
-    
-    std::cout<<"Extraction time: "<<time.count()<<"\n";
-    
-    if (extracted.empty()) {
+
+    FeatureStats stats;
+    if (!oclfe::extractFeaturesFromBitcode(bitcode_runtime, problemSize, stats)) {
         std::cerr << "Extração falhou\n";
         return 1;
     }
 
-    for (const auto& [k, v] : extracted)
-        std::cout << k << " = " << v << "\n";
+    auto end  = chrono::high_resolution_clock::now();
+    auto time = chrono::duration_cast<chrono::milliseconds>(end - start);
+    std::cout << "Extraction time (ms): " << time.count() << "\n";
+
+    std::string kernel_name = clPath.filename();
+    if (write_result) {
+        const fs::path csvPath = output_dir / "features.csv";
+        appendFeaturesCSV(csvPath, kernel_name, stats, time.count());
+        std::cout << "Features salvas em: " << csvPath << "\n";
+    }
+    else {
+        for (const auto& [k, v] : stats.toMap())
+            std::cout << k << " = " << v << "\n";
+    }
+    return 0;
+}
+
+int main(int argc, char* argv[]) {
+    if (argc < 5) {
+        std::cerr << "Uso: " << argv[0]<< " <pasta_libclc> <tipo> <arquivo.cl> <pasta dos resultados> [problem_size]\n";
+        return 1;
+    }
+
+    fs::path libclc = argv[1];
+    std::string cmd_type = argv[2];
+    fs::path output_dir = argv[4];
+
+    if(output_dir.empty())
+        output_dir = fs::absolute(".");
+    
+    uint64_t problemSize = (argc >= 6) ? std::stoull(argv[5]) : 1024;
+
+    if(cmd_type == "-f"){
+        extract_file(libclc, argv[3], problemSize, true, output_dir);
+    }
+    else if (cmd_type == "-d") {
+        const fs::path root = fs::absolute(argv[3]);
+        std::error_code ec;
+    
+        fs::recursive_directory_iterator it(
+            root, fs::directory_options::skip_permission_denied, ec);
+        if (ec) {
+            std::cerr << "Não foi possível abrir " << root << ": " << ec.message() << "\n";
+            return 1;
+        }
+    
+        fs::remove(output_dir / "features.csv");  
+    
+        const fs::recursive_directory_iterator end;
+        int ok = 0, fail = 0;
+        const bool quiet = true;
+        for (; it != end; it.increment(ec)) {
+            if (ec) { std::cerr << "Aviso: " << ec.message() << "\n"; ec.clear(); continue; }
+            if (!it->is_regular_file()) continue;         
+            if (it->path().extension() != ".cl") continue;    
+            
+            const std::string clFile = it->path();
+            std::cout << "Extracting kernel: " << clFile << "\n";
+            if (extract_file(libclc, clFile, problemSize, true, output_dir, quiet) == 0) ++ok;
+            else ++fail;
+        }
+    
+        std::cout << "Concluído: " << ok << " extraídos, " << fail << " falharam\n";
+        return fail ? 1 : 0;
+    }
     return 0;
 }

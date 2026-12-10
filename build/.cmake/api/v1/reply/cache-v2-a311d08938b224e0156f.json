@@ -7,11 +7,23 @@
 			[
 				{
 					"name" : "HELPSTRING",
-					"value" : "Caminho do .bc de sa\u00edda"
+					"value" : "No help, variable specified on the command line."
 				}
 			],
-			"type" : "STRING",
+			"type" : "UNINITIALIZED",
 			"value" : "/mnt/meus_dados/Documentos/C\u00f3digo/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/temp/out.bc"
+		},
+		{
+			"name" : "CLANG_EXECUTABLE",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Path to a program."
+				}
+			],
+			"type" : "FILEPATH",
+			"value" : "/usr/bin/clang"
 		},
 		{
 			"name" : "CLANG_EXTRA_ARGS",
@@ -19,10 +31,10 @@
 			[
 				{
 					"name" : "HELPSTRING",
-					"value" : "Flags extras do clang (ex.: -w)"
+					"value" : "No help, variable specified on the command line."
 				}
 			],
-			"type" : "STRING",
+			"type" : "UNINITIALIZED",
 			"value" : "-w"
 		},
 		{
@@ -1447,11 +1459,47 @@
 			[
 				{
 					"name" : "HELPSTRING",
-					"value" : "Caminho do .cl de entrada"
+					"value" : "No help, variable specified on the command line."
+				}
+			],
+			"type" : "UNINITIALIZED",
+			"value" : "/mnt/meus_dados/Documentos/C\u00f3digo/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/res/Kernels/harmony_examples/multi_kernel.cl"
+		},
+		{
+			"name" : "KERNEL_DEFINITIONS",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Macros separadas por ';'. Ex.: REAL=float;OPENCL_VERSION;DIM=3"
 				}
 			],
 			"type" : "STRING",
-			"value" : "/mnt/meus_dados/Documentos/C\u00f3digo/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/res/Kernels/harmony_examples/multi_kernel.cl"
+			"value" : "OPENCL_VERSION;REAL=float;BLOCK_SIZE=16"
+		},
+		{
+			"name" : "KERNEL_FORCE_INCLUDES",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Headers inclu\u00eddos compulsoriamente (-include)"
+				}
+			],
+			"type" : "STRING",
+			"value" : ""
+		},
+		{
+			"name" : "KERNEL_INCLUDE_DIRS",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Diret\u00f3rios de include (-I) para os kernels"
+				}
+			],
+			"type" : "STRING",
+			"value" : ""
 		},
 		{
 			"name" : "LIBDIR",
@@ -1459,10 +1507,10 @@
 			[
 				{
 					"name" : "HELPSTRING",
-					"value" : "Diret\u00f3rio de includes do libclc"
+					"value" : "No help, variable specified on the command line."
 				}
 			],
-			"type" : "STRING",
+			"type" : "UNINITIALIZED",
 			"value" : "/mnt/meus_dados/Documentos/C\u00f3digo/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/extern/libclc/generic/include"
 		},
 		{
@@ -1547,10 +1595,10 @@
 			[
 				{
 					"name" : "HELPSTRING",
-					"value" : "Caminho do .ll de sa\u00edda"
+					"value" : "No help, variable specified on the command line."
 				}
 			],
-			"type" : "STRING",
+			"type" : "UNINITIALIZED",
 			"value" : ""
 		},
 		{
@@ -1598,16 +1646,64 @@
 			"value" : ""
 		},
 		{
+			"name" : "OPENCL_BLOCK_SIZE",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Valor padr\u00e3o da macro BLOCK_SIZE"
+				}
+			],
+			"type" : "STRING",
+			"value" : "16"
+		},
+		{
 			"name" : "OPENCL_INCLUDE",
 			"properties" : 
 			[
 				{
 					"name" : "HELPSTRING",
-					"value" : "Cabe\u00e7alho clc.h do libclc"
+					"value" : "No help, variable specified on the command line."
+				}
+			],
+			"type" : "UNINITIALIZED",
+			"value" : "/mnt/meus_dados/Documentos/C\u00f3digo/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/extern/libclc/generic/include/clc/clc.h"
+		},
+		{
+			"name" : "OPENCL_OPT_LEVEL",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "N\u00edvel de otimiza\u00e7\u00e3o do clang para gerar .bc/.ll"
 				}
 			],
 			"type" : "STRING",
-			"value" : "/mnt/meus_dados/Documentos/C\u00f3digo/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/extern/libclc/generic/include/clc/clc.h"
+			"value" : "3"
+		},
+		{
+			"name" : "OPENCL_STD",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Padr\u00e3o OpenCL, por exemplo CL1.2 ou CL2.0"
+				}
+			],
+			"type" : "STRING",
+			"value" : ""
+		},
+		{
+			"name" : "OPENCL_TARGET_TRIPLE",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Tripla alvo do clang, por exemplo spir64"
+				}
+			],
+			"type" : "STRING",
+			"value" : ""
 		},
 		{
 			"name" : "PC_LIBEDIT_CFLAGS",
@@ -2900,6 +2996,42 @@
 			],
 			"type" : "FILEPATH",
 			"value" : "/usr/bin/pkg-config"
+		},
+		{
+			"name" : "Project_BINARY_DIR",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Value Computed by CMake"
+				}
+			],
+			"type" : "STATIC",
+			"value" : "/mnt/meus_dados/Documentos/C\u00f3digo/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/build"
+		},
+		{
+			"name" : "Project_IS_TOP_LEVEL",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Value Computed by CMake"
+				}
+			],
+			"type" : "STATIC",
+			"value" : "ON"
+		},
+		{
+			"name" : "Project_SOURCE_DIR",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Value Computed by CMake"
+				}
+			],
+			"type" : "STATIC",
+			"value" : "/mnt/meus_dados/Documentos/C\u00f3digo/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract"
 		},
 		{
 			"name" : "ZLIB_INCLUDE_DIR",

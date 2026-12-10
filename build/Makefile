@@ -208,19 +208,6 @@ gen_bc/fast:
 .PHONY : gen_bc/fast
 
 #=============================================================================
-# Target rules for targets named gen_ll
-
-# Build rule for target.
-gen_ll: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 gen_ll
-.PHONY : gen_ll
-
-# fast build rule for target.
-gen_ll/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/gen_ll.dir/build.make CMakeFiles/gen_ll.dir/build
-.PHONY : gen_ll/fast
-
-#=============================================================================
 # Target rules for targets named gen_kernels
 
 # Build rule for target.
@@ -268,7 +255,6 @@ help:
 	@echo "... acc_gen"
 	@echo "... gen_bc"
 	@echo "... gen_kernels"
-	@echo "... gen_ll"
 	@echo "... intrinsics_gen"
 	@echo "... omp_gen"
 	@echo "... target_parser_gen"
