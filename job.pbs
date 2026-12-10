@@ -1,0 +1,192 @@
+#!/bin/bash
+#----------------------------------------------------------------------------
+# OCLFE / HBalancer — medição do tempo de EXTRAÇÃO de features.
+# Job SEQUENCIAL: sem MPI e sem GPU. Self-contained.
+#
+# REGRA DO CLUSTER: compilar no FRONT-END, executar no nó escravo.
+# Antes de submeter, no front-end, na raiz do repositório:
+#   git submodule update --init --recursive          # extern/libclc
+#   module load gnu13 llvm                           # MESMO módulo usado no job
+#   cmake -S . -B build -DSUPPRESS_KERNEL_WARNINGS=ON
+#   make -C build oclFeatureExtRuntime -j
+#
+# Submeter da raiz do repositório:
+#   qsub tools/oclfe_extract.pbs
+#   qsub -v MODE=-f,INPUT=res/Kernels/nw.cl,NRUNS=5,REPEATS=5 tools/oclfe_extract.pbs
+#   qsub -v INPUT=res/Kernels/polybenchGpu,PROBLEM_SIZE=4096,REPEATS=10 tools/oclfe_extract.pbs
+#
+# Variáveis (qsub -v; NÃO use vírgulas dentro de um valor):
+#   APP          binário extrator        (src/oclFeatureExtRuntime.out)
+#   LIBCLC       raiz do libclc          (extern/libclc)
+#   MODE         -f | -d                (-d)
+#   INPUT        arquivo .cl ou pasta    (res/Kernels)
+#   PROBLEM_SIZE tamanho do problema     (1024)
+#   NRUNS        repetições internas     (3)   -> 6º argumento do binário
+#   REPEATS      repetições do job       (3)   -> processos independentes
+#   RESULTS      raiz dos artefatos      (res/cluster)
+#   MODULES      módulos a carregar      (gnu13 llvm)
+#   CLANG        clang fixado            (autodetectado)
+#   STEP_TIMEOUT timeout por execução s  (900)
+#----------------------------------------------------------------------------
+#PBS -N OCLFE_extract
+#PBS -j oe
+#PBS -l select=1:ncpus=8:mem=8gb
+#PBS -l place=free:excl
+#PBS -l walltime=00:30:00
+
+set -euo pipefail
+cd "${PBS_O_WORKDIR:-$(pwd)}"
+export LC_ALL=C
+
+APP=${APP:-src/oclFeatureExtRuntime.out}
+LIBCLC=${LIBCLC:-extern/libclc}
+MODE=${MODE:-"-d"}
+INPUT=${INPUT:-res/Kernels}
+PROBLEM_SIZE=${PROBLEM_SIZE:-1024}
+NRUNS=${NRUNS:-3}
+REPEATS=${REPEATS:-3}
+RESULTS=${RESULTS:-res/cluster}
+MODULES=${MODULES:-gnu13 llvm}
+CLANG=${CLANG:-}
+STEP_TIMEOUT=${STEP_TIMEOUT:-900}
+
+# Módulos podem referenciar variáveis não definidas: relaxa -u só aqui.
+set +u
+module load $MODULES 2>/dev/null || true
+set -u
+
+fail() { echo "ERRO: $*" >&2; exit 1; }
+
+# ---------------------------------------------------------------- artefatos
+STAMP=$(date +%Y%m%d_%H%M%S)
+RUN_ROOT="${RESULTS}/${STAMP}_${PBS_JOBID:-local}"
+mkdir -p "$RUN_ROOT"
+LOG="$RUN_ROOT/job.log"
+exec > >(tee -a "$LOG") 2>&1
+
+# ------------------------------------------------- clang: fixar explicitamente
+# resolveClangBin() usa OCLFE_CLANG -> CC -> "clang". Se o módulo gnu13 exporta
+# CC=gcc, o extrator tentaria compilar OpenCL com gcc. Por isso fixamos e limpamos CC.
+if [[ -z "$CLANG" ]]; then
+    if command -v clang >/dev/null 2>&1; then
+        CLANG=$(command -v clang)
+    else
+        fail "clang não encontrado. Ajuste MODULES=... ou informe CLANG=/caminho/clang"
+    fi
+fi
+export OCLFE_CLANG="$CLANG"
+unset CC || true
+export OCLFE_SUPPRESS_WARNINGS=1     # lote: log limpo (equivalente ao -w)
+
+# ------------------------------------------------------------------ preflight
+echo "=============================================================="
+echo "Job:        ${PBS_JOBID:-local}"
+echo "Nó:         $(hostname)"
+echo "Data:       $(date -Is)"
+echo "Kernel SO:  $(uname -r)"
+echo "CPUs:       $(nproc)"
+echo "Workdir:    $(pwd)"
+echo "Commit:     $(git rev-parse --short HEAD 2>/dev/null || echo n/a)"
+echo "Binário:    $APP"
+echo "clang:      $OCLFE_CLANG"
+"$OCLFE_CLANG" --version | head -1
+echo "llvm-config: $(llvm-config --version 2>/dev/null || echo 'não disponível')"
+echo "=============================================================="
+
+[[ -x "$APP" ]] || fail "binário ausente/não executável: $APP (compile no front-end)"
+[[ -f "$LIBCLC/generic/include/clc/clc.h" ]] || \
+    fail "libclc incompleta em $LIBCLC (git submodule update --init --recursive)"
+[[ -e "$INPUT" ]] || fail "entrada não existe: $INPUT"
+[[ "$MODE" == "-f" || "$MODE" == "-d" ]] || fail "MODE deve ser -f ou -d"
+command -v timeout >/dev/null 2>&1 || fail "coreutils 'timeout' indisponível"
+
+# Bibliotecas do LLVM precisam existir NO NÓ (mesmo módulo do build).
+if ldd "$APP" 2>/dev/null | grep -q 'not found'; then
+    ldd "$APP" | grep 'not found'
+    fail "bibliotecas faltando no nó: carregue o mesmo módulo usado na compilação"
+fi
+
+# Paridade de versão: bitcode de clang muito distinto pode ser recusado pelo parser.
+CV=$("$OCLFE_CLANG" --version | grep -oE '[0-9]+(\.[0-9]+)*' | head -1 | cut -d. -f1)
+LV=$(llvm-config --version 2>/dev/null | cut -d. -f1 || true)
+if [[ -n "${LV:-}" && "$CV" != "$LV" ]]; then
+    echo "AVISO: clang major=$CV difere de LLVM linkado major=$LV — risco de parseBitcodeFile falhar."
+fi
+
+# ------------------------------------------------------------------- execução
+echo
+echo "Comando: $APP $LIBCLC $MODE $INPUT <OUT> $PROBLEM_SIZE $NRUNS"
+echo "Repetições do job: $REPEATS   |   repetições internas: $5"
+echo
+
+status=0
+ok_runs=0
+for ((r=1; r<=REPEATS; ++r)); do
+    OUT="$RUN_ROOT/run_$r"
+    mkdir -p "$OUT"
+    echo "---------------- repetição $r/$REPEATS -> $OUT ----------------"
+    rc=0
+    timeout "$STEP_TIMEOUT" \
+        "$APP" "$LIBCLC" "$MODE" "$INPUT" "$OUT" "$PROBLEM_SIZE" \
+        < /dev/null || rc=$?
+
+    if (( rc == 0 )); then
+        ok_runs=$((ok_runs+1))
+    else
+        status=$rc
+        echo "FALHA na repetição $r (rc=$rc)"
+        if (( rc > 128 )); then
+            sig=$((rc-128))
+            echo "  terminado por sinal $sig"
+            case "$sig" in
+                4)  echo "  SIGILL  — instrução ilegal (ver return faltante / llvm_unreachable)";;
+                6)  echo "  SIGABRT — abort/terminate (ex.: stoull sem try/catch)";;
+                11) echo "  SIGSEGV — acesso inválido";;
+                9)  echo "  SIGKILL — provável OOM ou walltime";;
+            esac
+        elif (( rc == 124 )); then
+            echo "  TIMEOUT de ${STEP_TIMEOUT}s"
+        fi
+    fi
+
+    if [[ -f "$OUT/features.csv" ]]; then
+        echo "  linhas de dados no CSV: $(( $(wc -l < "$OUT/features.csv") - 1 ))"
+    else
+        echo "  features.csv NÃO gerado"
+    fi
+done
+
+# ------------------------------------------------------------------ consolidação
+FIRST=""
+for ((r=1; r<=REPEATS; ++r)); do
+    [[ -f "$RUN_ROOT/run_$r/features.csv" ]] && { FIRST="$RUN_ROOT/run_$r/features.csv"; break; }
+done
+
+if [[ -n "$FIRST" ]]; then
+    {
+        sed 's/^/repeat,/' <(head -1 "$FIRST")
+        for ((r=1; r<=REPEATS; ++r)); do
+            f="$RUN_ROOT/run_$r/features.csv"
+            [[ -f "$f" ]] && tail -n +2 "$f" | sed "s/^/$r,/"
+        done
+    } > "$RUN_ROOT/all_runs.csv"
+    echo
+    echo "Consolidado: $RUN_ROOT/all_runs.csv ($(( $(wc -l < "$RUN_ROOT/all_runs.csv") - 1 )) linhas)"
+fi
+
+# Metadados para reprodutibilidade do dataset
+{
+    echo "jobid=${PBS_JOBID:-local}"
+    echo "host=$(hostname)"
+    echo "date=$(date -Is)"
+    echo "commit=$(git rev-parse --short HEAD 2>/dev/null || echo n/a)"
+    echo "clang=$OCLFE_CLANG"
+    echo "clang_version=$("$OCLFE_CLANG" --version | head -1)"
+    echo "llvm_version=$(llvm-config --version 2>/dev/null || echo n/a)"
+    echo "mode=$MODE input=$INPUT problem_size=$PROBLEM_SIZE nruns=$NRUNS repeats=$REPEATS"
+} > "$RUN_ROOT/provenance.txt"
+
+echo
+echo "Repetições bem-sucedidas: $ok_runs/$REPEATS"
+echo "Artefatos: $RUN_ROOT"
+exit "$status"

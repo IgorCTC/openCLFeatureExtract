@@ -201,7 +201,7 @@ int main(int argc, char* argv[]) {
     uint64_t problemSize = (argc >= 6) ? std::stoull(argv[5]) : 1024;
 
     if(cmd_type == "-f"){
-        extract_file(libclc, argv[3], problemSize, true, output_dir, defaultSuppressWarnings(), 5);
+        extract_file(libclc, argv[3], problemSize, true, output_dir, defaultSuppressWarnings(), 25);
     }
     else if (cmd_type == "-d") {
         const fs::path root = fs::absolute(argv[3]);
@@ -226,7 +226,7 @@ int main(int argc, char* argv[]) {
             
             const std::string clFile = it->path();
             std::cout << "Extracting kernel: " << clFile << "\n";
-            if (extract_file(libclc, clFile, problemSize, true, output_dir, quiet, 5) == 0) ++ok;
+            if (extract_file(libclc, clFile, problemSize, true, output_dir, quiet, 25) == 0) ++ok;
             else ++fail;
         }
     
