@@ -1,6 +1,9 @@
 #include "../include/ExtractorAPI.h"
 #include "../include/util.h"
+#include <chrono>
 #include <filesystem>
+#include <vector>
+#include <algorithm>
 
 #ifndef OCLFE_SUPPRESS_KERNEL_WARNINGS
 #define OCLFE_SUPPRESS_KERNEL_WARNINGS 0
@@ -116,37 +119,68 @@ int extract_file(fs::path libclc,
                   uint64_t problemSize,
                   bool write_result = false,
                   fs::path output_dir = fs::absolute("."),
-                  bool suppressWarnings = defaultSuppressWarnings()
+                  bool suppressWarnings = defaultSuppressWarnings(),
+                  int n_runs = 1
 )
-{
-    auto start = chrono::high_resolution_clock::now();
-    std::string clFile = clPath.string();
+{   
+    if (n_runs < 1) {
+        std::cerr << "n_runs deve ser >= 1 (recebido: " << n_runs << ")\n";
+        return 1;
+    }
     
-    string bitcode_runtime = compileToBitcode(libclc, clFile, resolveClangBin());
-    if (bitcode_runtime.empty()) {
-        std::cerr << "Falha na compilação para bitcode\n";
-        return 1;
+    std::vector<FeatureStats> stats;
+    std::vector<Ms> times;
+    stats.reserve(n_runs);
+    times.reserve(n_runs);
+    std::string clFile = clPath.string();
+    const std::string clangBin = resolveClangBin();
+
+    for(int i{0}; i < n_runs; ++i) {
+        auto start = chrono::high_resolution_clock::now();
+        
+        string bitcode_runtime = compileToBitcode(libclc, clFile, clangBin, suppressWarnings);
+        if (bitcode_runtime.empty()) {
+            std::cerr << "Falha na compilação para bitcode\n";
+            return 1;
+        }
+        
+        FeatureStats stat_at;
+        if (!oclfe::extractFeaturesFromBitcode(bitcode_runtime, problemSize, stat_at)) {
+            std::cerr << "Extração falhou\n";
+            return 1;
+        }
+    
+        auto end  = chrono::high_resolution_clock::now();
+        auto time = chrono::duration_cast<chrono::milliseconds>(end - start);
+        
+        times.push_back(time);
+        stats.push_back(stat_at);
+        std::cout << "Run " << (i + 1) << "/" << n_runs
+                         << " - Extraction time (ms): "
+                         << std::fixed << std::setprecision(3) << time.count() << "\n";
     }
-
-    FeatureStats stats;
-    if (!oclfe::extractFeaturesFromBitcode(bitcode_runtime, problemSize, stats)) {
-        std::cerr << "Extração falhou\n";
-        return 1;
+    
+    const TimeAggregate    t = summarizeTimes(times);
+    const FeatureAggregate f = aggregateFeatures(stats);
+    std::cout << std::fixed << std::setprecision(3)
+                  << "Extraction time (ms): mean=" << t.mean_ms
+                  << " best="  << t.best_ms
+                  << " worst=" << t.worst_ms << "\n";
+    
+    if (f.deterministic)
+        std::cout << "Features determinísticas em " << f.runs << " execuções (média == valor único)\n";
+    else {
+        std::cerr << "AVISO: features variaram entre execuções!\n";
+        reportFeatureVariation(f);
     }
-
-    auto end  = chrono::high_resolution_clock::now();
-    auto time = chrono::duration_cast<chrono::milliseconds>(end - start);
-    std::cout << "Extraction time (ms): " << time.count() << "\n";
-
-    std::string kernel_name = clPath.filename();
     if (write_result) {
         const fs::path csvPath = output_dir / "features.csv";
-        appendFeaturesCSV(csvPath, kernel_name, stats, time.count());
+        appendFeaturesCSV(csvPath, clPath.filename().string(), f, t);
         std::cout << "Features salvas em: " << csvPath << "\n";
-    }
-    else {
-        for (const auto& [k, v] : stats.toMap())
-            std::cout << k << " = " << v << "\n";
+    } else {
+        for (std::size_t i = 0; i < kNumFeatures; ++i)
+            std::cout << kFeatureFields[i].name << " = "
+                      << formatFeatureMean(f.mean[i]) << "\n";
     }
     return 0;
 }
@@ -167,7 +201,7 @@ int main(int argc, char* argv[]) {
     uint64_t problemSize = (argc >= 6) ? std::stoull(argv[5]) : 1024;
 
     if(cmd_type == "-f"){
-        extract_file(libclc, argv[3], problemSize, true, output_dir);
+        extract_file(libclc, argv[3], problemSize, true, output_dir, defaultSuppressWarnings(), 5);
     }
     else if (cmd_type == "-d") {
         const fs::path root = fs::absolute(argv[3]);
@@ -192,7 +226,7 @@ int main(int argc, char* argv[]) {
             
             const std::string clFile = it->path();
             std::cout << "Extracting kernel: " << clFile << "\n";
-            if (extract_file(libclc, clFile, problemSize, true, output_dir, quiet) == 0) ++ok;
+            if (extract_file(libclc, clFile, problemSize, true, output_dir, quiet, 5) == 0) ++ok;
             else ++fail;
         }
     

@@ -1,0 +1,43 @@
+#!/bin/bash
+#----------------------------------------------------------------------------
+# HARMONY on 2 node(s), one MPI process per node: compute-0-2 and compute-3-6.
+# Self-contained: no other script of the repository is needed.
+#
+# Submit from the directory of the program (paths are relative to it):
+#   qsub -v APP=examples/stencil2d/bin/stencil2d,ARGS="--kernel lu --iters 100" harmony_2node.pbs
+#
+# Variables (qsub -v or edit the defaults below):
+#   APP   executable                (examples/quickstart_stencil1d/bin/quickstart_stencil1d)
+#   ARGS  arguments of the program  (none); qsub -v splits on commas, so
+#         ARGS must not contain commas
+#----------------------------------------------------------------------------
+#PBS -N HARMONY_2node
+#PBS -j oe
+#PBS -l select=1:host=compute-0-2:ncpus=32:ngpus=1:mem=28gb:mpiprocs=1+1:host=compute-3-6:ncpus=24:ngpus=1:mem=6gb:mpiprocs=1
+#PBS -l place=free
+
+set -euo pipefail
+cd "${PBS_O_WORKDIR:-$(pwd)}"
+
+APP=${APP:-examples/quickstart_stencil1d/bin/quickstart_stencil1d}
+ARGS=${ARGS:-}
+
+set +u
+module load gnu13 openmpi5 2>/dev/null || true
+set -u
+
+# One process per node, even when a node appears in more than one chunk.
+HOSTFILE="${TMPDIR:-/tmp}/harmony_hosts.${PBS_JOBID:-$$}"
+sort -u "$PBS_NODEFILE" | sed 's/$/ slots=1/' > "$HOSTFILE"
+NP=$(wc -l < "$HOSTFILE")
+
+echo "Job ${PBS_JOBID:-local} on $NP node(s): $(cut -d' ' -f1 "$HOSTFILE" | tr '\n' ' ')"
+echo "Command: $APP $ARGS"
+echo
+
+status=0
+# shellcheck disable=SC2086
+mpirun -np "$NP" --hostfile "$HOSTFILE" --map-by ppr:1:node --bind-to none \
+    -x PATH ${LD_LIBRARY_PATH:+-x LD_LIBRARY_PATH} "$APP" $ARGS < /dev/null || status=$?
+rm -f "$HOSTFILE"
+exit $status
