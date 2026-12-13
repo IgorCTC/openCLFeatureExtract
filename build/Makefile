@@ -182,17 +182,17 @@ target_parser_gen/fast:
 .PHONY : target_parser_gen/fast
 
 #=============================================================================
-# Target rules for targets named oclFeatureExt
+# Target rules for targets named feature_extractor
 
 # Build rule for target.
-oclFeatureExt: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 oclFeatureExt
-.PHONY : oclFeatureExt
+feature_extractor: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 feature_extractor
+.PHONY : feature_extractor
 
 # fast build rule for target.
-oclFeatureExt/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/oclFeatureExt.dir/build.make CMakeFiles/oclFeatureExt.dir/build
-.PHONY : oclFeatureExt/fast
+feature_extractor/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/feature_extractor.dir/build.make CMakeFiles/feature_extractor.dir/build
+.PHONY : feature_extractor/fast
 
 #=============================================================================
 # Target rules for targets named gen_bc
@@ -220,29 +220,53 @@ gen_kernels/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/gen_kernels.dir/build.make CMakeFiles/gen_kernels.dir/build
 .PHONY : gen_kernels/fast
 
-src/oclFeatureExt.o: src/oclFeatureExt.cpp.o
-.PHONY : src/oclFeatureExt.o
+src/Compiler.o: src/Compiler.cpp.o
+.PHONY : src/Compiler.o
 
 # target to build an object file
-src/oclFeatureExt.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/oclFeatureExt.dir/build.make CMakeFiles/oclFeatureExt.dir/src/oclFeatureExt.cpp.o
-.PHONY : src/oclFeatureExt.cpp.o
+src/Compiler.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/feature_extractor.dir/build.make CMakeFiles/feature_extractor.dir/src/Compiler.cpp.o
+.PHONY : src/Compiler.cpp.o
 
-src/oclFeatureExt.i: src/oclFeatureExt.cpp.i
-.PHONY : src/oclFeatureExt.i
+src/Compiler.i: src/Compiler.cpp.i
+.PHONY : src/Compiler.i
 
 # target to preprocess a source file
-src/oclFeatureExt.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/oclFeatureExt.dir/build.make CMakeFiles/oclFeatureExt.dir/src/oclFeatureExt.cpp.i
-.PHONY : src/oclFeatureExt.cpp.i
+src/Compiler.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/feature_extractor.dir/build.make CMakeFiles/feature_extractor.dir/src/Compiler.cpp.i
+.PHONY : src/Compiler.cpp.i
 
-src/oclFeatureExt.s: src/oclFeatureExt.cpp.s
-.PHONY : src/oclFeatureExt.s
+src/Compiler.s: src/Compiler.cpp.s
+.PHONY : src/Compiler.s
 
 # target to generate assembly for a file
-src/oclFeatureExt.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/oclFeatureExt.dir/build.make CMakeFiles/oclFeatureExt.dir/src/oclFeatureExt.cpp.s
-.PHONY : src/oclFeatureExt.cpp.s
+src/Compiler.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/feature_extractor.dir/build.make CMakeFiles/feature_extractor.dir/src/Compiler.cpp.s
+.PHONY : src/Compiler.cpp.s
+
+src/write_data.o: src/write_data.cpp.o
+.PHONY : src/write_data.o
+
+# target to build an object file
+src/write_data.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/feature_extractor.dir/build.make CMakeFiles/feature_extractor.dir/src/write_data.cpp.o
+.PHONY : src/write_data.cpp.o
+
+src/write_data.i: src/write_data.cpp.i
+.PHONY : src/write_data.i
+
+# target to preprocess a source file
+src/write_data.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/feature_extractor.dir/build.make CMakeFiles/feature_extractor.dir/src/write_data.cpp.i
+.PHONY : src/write_data.cpp.i
+
+src/write_data.s: src/write_data.cpp.s
+.PHONY : src/write_data.s
+
+# target to generate assembly for a file
+src/write_data.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/feature_extractor.dir/build.make CMakeFiles/feature_extractor.dir/src/write_data.cpp.s
+.PHONY : src/write_data.cpp.s
 
 # Help Target
 help:
@@ -259,10 +283,13 @@ help:
 	@echo "... omp_gen"
 	@echo "... target_parser_gen"
 	@echo "... vt_gen"
-	@echo "... oclFeatureExt"
-	@echo "... src/oclFeatureExt.o"
-	@echo "... src/oclFeatureExt.i"
-	@echo "... src/oclFeatureExt.s"
+	@echo "... feature_extractor"
+	@echo "... src/Compiler.o"
+	@echo "... src/Compiler.i"
+	@echo "... src/Compiler.s"
+	@echo "... src/write_data.o"
+	@echo "... src/write_data.i"
+	@echo "... src/write_data.s"
 .PHONY : help
 
 

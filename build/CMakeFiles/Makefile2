@@ -63,11 +63,11 @@ CMAKE_BINARY_DIR = /mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony
 # Directory level rules for the build root directory
 
 # The main recursive "all" target.
-all: CMakeFiles/oclFeatureExt.dir/all
+all: CMakeFiles/feature_extractor.dir/all
 .PHONY : all
 
 # The main recursive "codegen" target.
-codegen: CMakeFiles/oclFeatureExt.dir/codegen
+codegen: CMakeFiles/feature_extractor.dir/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
@@ -80,7 +80,7 @@ clean: CMakeFiles/vt_gen.dir/clean
 clean: CMakeFiles/omp_gen.dir/clean
 clean: CMakeFiles/acc_gen.dir/clean
 clean: CMakeFiles/target_parser_gen.dir/clean
-clean: CMakeFiles/oclFeatureExt.dir/clean
+clean: CMakeFiles/feature_extractor.dir/clean
 clean: CMakeFiles/gen_bc.dir/clean
 clean: CMakeFiles/gen_kernels.dir/clean
 .PHONY : clean
@@ -246,36 +246,36 @@ CMakeFiles/target_parser_gen.dir/clean:
 .PHONY : CMakeFiles/target_parser_gen.dir/clean
 
 #=============================================================================
-# Target rules for target CMakeFiles/oclFeatureExt.dir
+# Target rules for target CMakeFiles/feature_extractor.dir
 
 # All Build rule for target.
-CMakeFiles/oclFeatureExt.dir/all:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/oclFeatureExt.dir/build.make CMakeFiles/oclFeatureExt.dir/depend
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/oclFeatureExt.dir/build.make CMakeFiles/oclFeatureExt.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/build/CMakeFiles --progress-num=2,3 "Built target oclFeatureExt"
-.PHONY : CMakeFiles/oclFeatureExt.dir/all
+CMakeFiles/feature_extractor.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/feature_extractor.dir/build.make CMakeFiles/feature_extractor.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/feature_extractor.dir/build.make CMakeFiles/feature_extractor.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/build/CMakeFiles --progress-num=1,2,3 "Built target feature_extractor"
+.PHONY : CMakeFiles/feature_extractor.dir/all
 
 # Build rule for subdir invocation for target.
-CMakeFiles/oclFeatureExt.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/build/CMakeFiles 2
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/oclFeatureExt.dir/all
+CMakeFiles/feature_extractor.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/build/CMakeFiles 3
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/feature_extractor.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/build/CMakeFiles 0
-.PHONY : CMakeFiles/oclFeatureExt.dir/rule
+.PHONY : CMakeFiles/feature_extractor.dir/rule
 
 # Convenience name for target.
-oclFeatureExt: CMakeFiles/oclFeatureExt.dir/rule
-.PHONY : oclFeatureExt
+feature_extractor: CMakeFiles/feature_extractor.dir/rule
+.PHONY : feature_extractor
 
 # codegen rule for target.
-CMakeFiles/oclFeatureExt.dir/codegen:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/oclFeatureExt.dir/build.make CMakeFiles/oclFeatureExt.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/build/CMakeFiles --progress-num=2,3 "Finished codegen for target oclFeatureExt"
-.PHONY : CMakeFiles/oclFeatureExt.dir/codegen
+CMakeFiles/feature_extractor.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/feature_extractor.dir/build.make CMakeFiles/feature_extractor.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/build/CMakeFiles --progress-num=1,2,3 "Finished codegen for target feature_extractor"
+.PHONY : CMakeFiles/feature_extractor.dir/codegen
 
 # clean rule for target.
-CMakeFiles/oclFeatureExt.dir/clean:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/oclFeatureExt.dir/build.make CMakeFiles/oclFeatureExt.dir/clean
-.PHONY : CMakeFiles/oclFeatureExt.dir/clean
+CMakeFiles/feature_extractor.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/feature_extractor.dir/build.make CMakeFiles/feature_extractor.dir/clean
+.PHONY : CMakeFiles/feature_extractor.dir/clean
 
 #=============================================================================
 # Target rules for target CMakeFiles/gen_bc.dir
@@ -284,7 +284,7 @@ CMakeFiles/oclFeatureExt.dir/clean:
 CMakeFiles/gen_bc.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/gen_bc.dir/build.make CMakeFiles/gen_bc.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/gen_bc.dir/build.make CMakeFiles/gen_bc.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/build/CMakeFiles --progress-num=1 "Built target gen_bc"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/build/CMakeFiles --progress-num=4 "Built target gen_bc"
 .PHONY : CMakeFiles/gen_bc.dir/all
 
 # Build rule for subdir invocation for target.
@@ -301,7 +301,7 @@ gen_bc: CMakeFiles/gen_bc.dir/rule
 # codegen rule for target.
 CMakeFiles/gen_bc.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/gen_bc.dir/build.make CMakeFiles/gen_bc.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/build/CMakeFiles --progress-num=1 "Finished codegen for target gen_bc"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/build/CMakeFiles --progress-num=4 "Finished codegen for target gen_bc"
 .PHONY : CMakeFiles/gen_bc.dir/codegen
 
 # clean rule for target.

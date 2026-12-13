@@ -1,34 +1,42 @@
 #include "../include/Pipeline.h"
+#include <sstream>
 #include <string>
 
 int main(int argc, char* argv[]) {
     if (argc < 5) {
-        std::cerr << "Uso: " << argv[0]<< " <pasta_libclc> <tipo> <arquivo.cl> <pasta dos resultados> [n_runs] [problem_size]\n";
+        std::cerr << "Uso: " << argv[0]<< " [n_runs] [aggregated] <pasta_libclc> <tipo> <arquivo.cl> ou <pasta dos resultados> [problem_size]\n";
         return 1;
     }
     std::cout<<"Início\n";
-    fs::path libclc = argv[1];
-    std::string cmd_type = argv[2];
-    fs::path output_dir = argv[4];
+    
+    int n_runs = std::stoull(argv[1]);
+    std::string aggregated = argv[2];
+    std::string write_res = argv[3];
+    fs::path libclc = argv[4];
+    std::string cmd_type = argv[5];
+    fs::path kernels_dir = argv[6];
+    fs::path output_dir = argv[7];
     uint64_t problemSize = 1024;
-    int n_runs = 1;
 
+    bool aggregate = false, writeR = true;
+    std::istringstream(aggregated)>>aggregate;
+    std::istringstream(write_res)>>writeR;
+    
     if(output_dir.empty())
         output_dir = fs::absolute(".");
 
     try {
-        if (argc >= 6) n_runs      = std::stoi(argv[5]);
-        if (argc >= 7) problemSize = std::stoull(argv[6]);
+        if (argc >= 9) problemSize = std::stoull(argv[8]);
     } catch (const std::exception&) {
         std::cerr << "problem_size/n_runs invalidos\n"; return 1;
     }
 
     Pipeline pipe(libclc, n_runs);
     if(cmd_type == "-f"){
-        pipe.execute_WRITE_pipeline(argv[3], output_dir, 1024, true, false);
+        pipe.execute_WRITE_pipeline(kernels_dir, output_dir, 1024, writeR, aggregate);
     }
     else if (cmd_type == "-d") {
-        const fs::path root = fs::absolute(argv[3]);
+        const fs::path root = fs::absolute(kernels_dir);
         std::error_code ec;
     
         fs::recursive_directory_iterator it(

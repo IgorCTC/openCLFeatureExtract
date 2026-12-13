@@ -77,7 +77,7 @@ set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/omp_gen.dir/DependInfo.cmake"
   "CMakeFiles/acc_gen.dir/DependInfo.cmake"
   "CMakeFiles/target_parser_gen.dir/DependInfo.cmake"
-  "CMakeFiles/oclFeatureExt.dir/DependInfo.cmake"
+  "CMakeFiles/feature_extractor.dir/DependInfo.cmake"
   "CMakeFiles/gen_bc.dir/DependInfo.cmake"
   "CMakeFiles/gen_kernels.dir/DependInfo.cmake"
   )

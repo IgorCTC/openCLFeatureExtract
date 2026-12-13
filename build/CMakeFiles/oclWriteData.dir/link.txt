@@ -1,0 +1,1 @@
+/usr/lib64/ccache/c++ -Wl,--dependency-file=CMakeFiles/oclWriteData.dir/link.d CMakeFiles/oclWriteData.dir/src/write_data.cpp.o -o oclWriteData

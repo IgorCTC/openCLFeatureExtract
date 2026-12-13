@@ -320,6 +320,9 @@ Project_IS_TOP_LEVEL:STATIC=ON
 //Value Computed by CMake
 Project_SOURCE_DIR:STATIC=/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract
 
+//Suprime todos os warnings do clang ao compilar kernels .cl
+SUPPRESS_KERNEL_WARNINGS:BOOL=OFF
+
 //Path to a file.
 ZLIB_INCLUDE_DIR:PATH=/usr/include
 

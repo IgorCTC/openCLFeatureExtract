@@ -1,0 +1,1 @@
+/usr/lib64/ccache/c++ -Wl,--dependency-file=CMakeFiles/oclCompileBitcode.dir/link.d CMakeFiles/oclCompileBitcode.dir/src/Compiler.cpp.o -o oclCompileBitcode
