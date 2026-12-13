@@ -1,4 +1,11 @@
+#ifndef EXTRACTOR_H
+#define EXTRACTOR_H
+
 #include "FeatureStats.h"
+
+#include "llvm/IR/InstVisitor.h"
+#include "llvm/IR/Instructions.h"
+#include "llvm/Analysis/LoopInfo.h"
 
 using namespace llvm;
 
@@ -62,3 +69,5 @@ public:
         }
     }
 };
+
+#endif

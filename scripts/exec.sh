@@ -32,7 +32,7 @@ OUTPUT_PATH="${ROOT_DIR}res/data/$FILE_NAME"
 
 mkdir -p "$EXT_PATH/bc" "$EXT_PATH/ll"
 
-INPUT_PATH="${ROOT_DIR}res/Kernels/${FILE_NAME}.cl"
+INPUT_PATH="${ROOT_DIR}res/Kernels/$FILE_FOLDER/${FILE_NAME}.cl"
 BC_PATH="$EXT_PATH/bc/${FILE_NAME}.bc"
 LL_PATH="$EXT_PATH/ll/${FILE_NAME}.ll"
 
@@ -50,4 +50,4 @@ cd build
 make
 cd ..
 mkdir -p "$OUTPUT_PATH"
-./src/oclFeatureExt.out -f "$BC_PATH" -o "$OUTPUT_PATH/features.csv" -d "$PROBLEM_SIZE"
+./objects/oclFeatureExt.out -f "$BC_PATH" -o "$OUTPUT_PATH/features.csv" -d "$PROBLEM_SIZE"

@@ -85,7 +85,7 @@ for kernel in kernels:
     cmake_configure_for_kernel(kernel, BITCODE_OUT)
     try:
         make_compile_kernel()
-        cmd = "./src/oclFeatureExt.out -f %s -o %s" % (BITCODE_OUT, FEATURE_OUT)
+        cmd = "./objects/oclFeatureExt.out -f %s -o %s" % (BITCODE_OUT, FEATURE_OUT)
         print("\n\n######################## GETTING FEATURES:\n" + cmd + "\n################################")
         p = subprocess.Popen(cmd, stderr=subprocess.STDOUT, shell=True)
         p.wait()

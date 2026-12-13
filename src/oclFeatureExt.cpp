@@ -1,4 +1,11 @@
 #include "../include/Extractor.h"
+#include "llvm/Support/SourceMgr.h"
+#include "llvm/IRReader/IRReader.h"
+
+#include <iostream>
+#include <fstream>
+#include <unistd.h>
+
 
 using namespace std;
 using namespace llvm;

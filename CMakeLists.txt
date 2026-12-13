@@ -29,7 +29,11 @@ separate_arguments(
   "${LLVM_SYSTEM_LIBS_STR}"
 )
 
-add_executable(oclFeatureExtRuntime src/execute_runtime.cpp)
+add_executable(oclCompileBitcode src/Compiler.cpp)
+add_executable(oclWriteData src/write_data.cpp)
+add_executable(oclFeatureExt src/oclFeatureExt.cpp)
+add_executable(oclExecute src/execute.cpp)
+
 target_compile_options(
   oclFeatureExtRuntime 
   PRIVATE 
@@ -44,7 +48,6 @@ set_target_properties(oclFeatureExtRuntime PROPERTIES
   SUFFIX ".out"
   RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/src")
   
-add_executable(oclFeatureExt src/oclFeatureExt.cpp)
 target_compile_options(oclFeatureExt PRIVATE
     -Wall
     -fexceptions

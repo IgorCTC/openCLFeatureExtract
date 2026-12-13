@@ -2,6 +2,9 @@
 #define EXTRACTORAPI_H
 
 #include "Extractor.h"
+#include <llvm/Bitcode/BitcodeReader.h>
+#include <llvm/Support/MemoryBuffer.h>
+
 
 namespace oclfe {
     inline bool extractFeaturesFromBitcode(
