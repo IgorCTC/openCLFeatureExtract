@@ -1,0 +1,11 @@
+Run,Problem_Data_Size,Return_Instructions,Branch_Instructions,Memory_Allocations,Memory_Loads,Memory_Stores,Float_Multiplications,Integer_Multiplications,Float_Divisions,Integer_Divisions,Condition_Checks,Float_Additions,Integer_Additions,Float_Subtractions,Integer_Subtractions,Function_Calls,Functions,Blocks_of_Instructions,Instructions,Float_Operations,Integer_Operations,Loop_Operation,Loops,Ext_Time_μs,Comp_Time_ms
+1,1024,4,10,0,10,8,0,0,0,0,10,0,10,0,0,12,4,14,40,2,30,0,0,254.936,133000.000
+2,1024,4,10,0,10,8,0,0,0,0,10,0,10,0,0,12,4,14,40,2,30,0,0,271.483,113000.000
+3,1024,4,10,0,10,8,0,0,0,0,10,0,10,0,0,12,4,14,40,2,30,0,0,266.044,116000.000
+4,1024,4,10,0,10,8,0,0,0,0,10,0,10,0,0,12,4,14,40,2,30,0,0,332.150,114000.000
+5,1024,4,10,0,10,8,0,0,0,0,10,0,10,0,0,12,4,14,40,2,30,0,0,329.744,121000.000
+6,1024,4,10,0,10,8,0,0,0,0,10,0,10,0,0,12,4,14,40,2,30,0,0,312.474,137000.000
+7,1024,4,10,0,10,8,0,0,0,0,10,0,10,0,0,12,4,14,40,2,30,0,0,311.530,137000.000
+8,1024,4,10,0,10,8,0,0,0,0,10,0,10,0,0,12,4,14,40,2,30,0,0,283.577,123000.000
+9,1024,4,10,0,10,8,0,0,0,0,10,0,10,0,0,12,4,14,40,2,30,0,0,273.193,130000.000
+10,1024,4,10,0,10,8,0,0,0,0,10,0,10,0,0,12,4,14,40,2,30,0,0,440.610,135000.000

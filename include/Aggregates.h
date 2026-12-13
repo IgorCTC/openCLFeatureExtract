@@ -1,6 +1,7 @@
 #ifndef AGGREGATES_H
 #define AGGREGATES_H
 
+#include <ratio>
 #include <vector>
 #include <algorithm>
 #include <string>
@@ -37,32 +38,24 @@ namespace Aggregate{
         TimeAggregate t;
         t.runs = samples.size();
         if (samples.empty()) return t;
-    
-        ms sum = ms::zero(), cmx=ms::zero(), cmn=ms::max();
-        for (auto v : samples) 
-        {
-            if(v.comp.count() > cmx.count()) cmx = v.comp;
-            if(v.comp.count() < cmn.count()) cmn = v.comp;
-            
-            sum += v.comp;            
-        }
-
-        t.comp_mean_ms  = (sum / static_cast<double>(samples.size())).count();
-        t.comp_best_ms  = cmn.count();
-        t.comp_worst_ms = cmx.count();
         
-        sum = ms::zero(), cmx=ms::zero(), cmn=ms::max();
-        for (auto v : samples) 
-        {
-            if(v.comp.count() > cmx.count()) cmx = v.comp;
-            if(v.comp.count() < cmn.count()) cmn = v.comp;
-            
-            sum += v.comp;            
-        }
-            
-        t.ext_mean_ms  = (sum / static_cast<double>(samples.size())).count();
-        t.ext_best_ms  = cmn.count();
-        t.ext_worst_ms = cmx.count();
+        ms csum = ms::zero();        
+        for (const auto& s : samples) csum += s.ext;
+        const auto [cmn, cmx] = std::minmax_element(samples.begin(), samples.end(),
+            [](const RunSample& a, const RunSample& b){ return a.ext < b.ext; });
+        
+        t.comp_mean  = (csum / static_cast<double>(samples.size())).count();
+        t.comp_best  = cmn->comp.count();
+        t.comp_worst = cmx->comp.count();
+        
+        mcs esum = mcs::zero();
+        for (const auto& s : samples) esum += s.ext;
+        const auto [emn, emx] = std::minmax_element(samples.begin(), samples.end(),
+            [](const RunSample& a, const RunSample& b){ return a.ext < b.ext; });
+        
+        t.ext_mean  = (esum / static_cast<double>(samples.size())).count();
+        t.ext_best  = emn->ext.count();
+        t.ext_worst = emx->ext.count();
         
         return t;
     }

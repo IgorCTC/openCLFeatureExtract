@@ -64,7 +64,7 @@ namespace DataWriter{
         if (needHeader)
             out << "kernel," << aux::featureHeaderCSV()
                 << ",Runs,Features_Deterministic"
-                << ",Ext_Extraction_Time_Mean_ns,Ext_Extraction_Time_Best_ns,Ext_Extraction_Time_Worst_ns"
+                << ",Ext_Extraction_Time_Mean_ns,Ext_Extraction_Time_Best_μs,Ext_Extraction_Time_Worst_μs"
                 << ",Comp_Extraction_Time_Mean_ms,Comp_Extraction_Time_Best_ms,Comp_Extraction_Time_Worst_ms\n";
     
         out << aux::csvField(kernelName);
@@ -74,9 +74,9 @@ namespace DataWriter{
         out << ',' << feats.runs
             << ',' << (feats.deterministic ? 1 : 0)
             << ',' << std::fixed << std::setprecision(3)
-            << times.ext_mean_ms << ',' << times.ext_best_ms << ',' << times.ext_worst_ms 
+            << times.ext_mean << ',' << times.ext_best << ',' << times.ext_worst 
             << ',' << std::fixed << std::setprecision(3)
-            << times.comp_mean_ms << ',' << times.comp_best_ms << ',' << times.comp_worst_ms
+            << times.comp_mean << ',' << times.comp_best << ',' << times.comp_worst
             << '\n';
     }
     
@@ -89,15 +89,53 @@ namespace DataWriter{
         FeatureAggregate f = Aggregate::aggregateFeatures(std::vector<RunSample>{sample});
         TimeAggregate t;
         t.runs = 1;
-        t.ext_mean_ms = t.ext_best_ms = t.ext_worst_ms = static_cast<double>(extractionTimeMs);
+        t.ext_mean = t.ext_best = t.ext_worst = static_cast<double>(extractionTimeMs);
         AggregateFeaturesCSV(csvPath, kernelName, f, t);
     } 
 
-    inline void WriteFeaturesCSV(
-        const fs::path& csvPath, 
-        const std::string& kernelName,
-        const FeatureStats& stats, 
-        uint64_t extractionTimeMs){
+    
+    inline constexpr const char* kDatasetDirName = "ExtractionDataset";
+    inline bool WriteFeaturesCSV(const fs::path& clFile,
+                                 const std::vector<RunSample>& samples,
+                                 const fs::path& base_dir = fs::absolute("res/data"))
+    {
+        if (samples.empty()) {
+            std::cerr << "WriteFeaturesCSV: nenhuma execucao para " << clFile << "\n";
+            return false;
+        }
+    
+        const fs::path dir = base_dir / kDatasetDirName;
+        std::error_code ec;
+        fs::create_directories(dir, ec);
+        if (ec) {
+            std::cerr << "Erro ao criar " << dir << ": " << ec.message() << "\n";
+            return false;
+        }
+        const fs::path csvPath = dir / (clFile.stem().string() + ".csv");
+    
+        std::ofstream out(csvPath, std::ios::trunc);
+        if (!out.is_open()) {
+            std::cerr << "Erro ao abrir o arquivo de saida: " << csvPath << "\n";
+            return false;
+        }
+    
+        out << "Run," << aux::featureHeaderCSV()
+            << ",Ext_Time_μs,Comp_Time_ms\n";
+    
+        out << std::fixed << std::setprecision(3);
+        for (std::size_t i = 0; i < samples.size(); ++i) {
+            const RunSample& s = samples[i];
+    
+            std::ostringstream v;
+            s.feats.toCSV(v);
+    
+            out << (i + 1) << ','
+                << aux::chomp(v.str()) << ','
+                << s.ext.count()  << ','
+                << s.comp.count() << '\n';
+        }
+    
+        return true;
     }
 
     inline void write_aggregate_values(
@@ -108,9 +146,9 @@ namespace DataWriter{
         fs::path output_dir = fs::absolute(".")
     ){        
         std::cout << std::fixed << std::setprecision(3)
-                      << "Extraction time (ms): mean=" << t.ext_mean_ms
-                      << " best="  << t.ext_best_ms
-                      << " worst=" << t.ext_worst_ms << "\n";
+                      << "Extraction time (ms): mean=" << t.ext_mean
+                      << " best="  << t.ext_best
+                      << " worst=" << t.ext_worst << "\n";
         
         if (f.deterministic)
             std::cout << "Features determinísticas em " << f.runs << " execuções (média == valor único)\n";

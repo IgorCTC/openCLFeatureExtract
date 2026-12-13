@@ -2,11 +2,13 @@
 #define DATASTRUCTS_H
 #include "FeatureStats.h"
 #include <array>
+#include <chrono>
 #include <ratio>
 
 struct FeatureField { const char* name; uint64_t FeatureStats::* member; };
 using ms = std::chrono::duration<double, std::milli>;
 using ns = std::chrono::duration<double, std::nano>;
+using mcs = std::chrono::duration<double, std::micro>;
 
 inline constexpr FeatureField kFeatureFields[] = {
     {"Problem_Data_Size",       &FeatureStats::problemDataSize},
@@ -45,16 +47,16 @@ struct FeatureAggregate {
 };
 
 struct TimeAggregate {
-    double ext_mean_ms = 0.0, ext_best_ms = 0.0, ext_worst_ms = 0.0;
-    double comp_mean_ms = 0.0, comp_best_ms = 0.0, comp_worst_ms = 0.0;
+    double ext_mean = 0.0, ext_best = 0.0, ext_worst = 0.0;
+    double comp_mean = 0.0, comp_best = 0.0, comp_worst = 0.0;
     
     std::size_t runs = 0;
 };
 
 struct RunSample { 
     FeatureStats feats; 
-    ms comp; 
-    ns ext; 
+    mcs comp; 
+    mcs ext; 
 };
 
 #endif

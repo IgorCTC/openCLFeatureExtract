@@ -3,25 +3,29 @@
 
 int main(int argc, char* argv[]) {
     if (argc < 5) {
-        std::cerr << "Uso: " << argv[0]<< " <pasta_libclc> <tipo> <arquivo.cl> <pasta dos resultados> [problem_size]\n";
+        std::cerr << "Uso: " << argv[0]<< " <pasta_libclc> <tipo> <arquivo.cl> <pasta dos resultados> [n_runs] [problem_size]\n";
         return 1;
     }
     std::cout<<"Início\n";
     fs::path libclc = argv[1];
     std::string cmd_type = argv[2];
     fs::path output_dir = argv[4];
+    uint64_t problemSize = 1024;
+    int n_runs = 1;
 
-    
     if(output_dir.empty())
         output_dir = fs::absolute(".");
-    
-    Pipeline pipe(libclc, 1);
-    std::cout<<"Criou pipeline\n";
-    
-    uint64_t problemSize = (argc >= 6) ? std::stoull(argv[5]) : 1024;
 
+    try {
+        if (argc >= 6) n_runs      = std::stoi(argv[5]);
+        if (argc >= 7) problemSize = std::stoull(argv[6]);
+    } catch (const std::exception&) {
+        std::cerr << "problem_size/n_runs invalidos\n"; return 1;
+    }
+
+    Pipeline pipe(libclc, n_runs);
     if(cmd_type == "-f"){
-        pipe.execute_WRITE_pipeline(argv[3], output_dir, 1024, true, true);
+        pipe.execute_WRITE_pipeline(argv[3], output_dir, 1024, true, false);
     }
     else if (cmd_type == "-d") {
         const fs::path root = fs::absolute(argv[3]);
@@ -46,7 +50,7 @@ int main(int argc, char* argv[]) {
             const std::string clFile = it->path();
             std::cout << "Extracting kernel: " << clFile << "\n";
 
-            if (pipe.execute_WRITE_pipeline(clFile, output_dir, 1024, true, true) == 0) ++ok;
+            if (pipe.execute_WRITE_pipeline(clFile, output_dir, 1024, true, false) == 0) ++ok;
             else ++fail;
         }
     

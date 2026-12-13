@@ -35,22 +35,6 @@ namespace aux{
         else                    os << std::fixed << std::setprecision(3) << v;
         return os.str();
     }
-    
-    inline std::vector<FeatureStats>  featToVec(std::vector<RunSample> sp){
-        std::vector<FeatureStats> ret; ret.reserve((int)sp.size());
-        for(const auto& i : sp) ret.push_back(i.feats); 
-        return ret;
-    }
-    inline std::vector<ms> msToVec(std::vector<RunSample> sp){
-        std::vector<ms> ret; ret.reserve((int)sp.size());
-        for(const auto& i : sp) ret.push_back(i.comp); 
-        return ret;
-    }
-    inline std::vector<ns> nsToVec(std::vector<RunSample> sp){
-        std::vector<ns> ret; ret.reserve((int)sp.size());
-        for(const auto& i : sp) ret.push_back(i.ext);
-        return ret;
-    }
 };
 
 #endif
