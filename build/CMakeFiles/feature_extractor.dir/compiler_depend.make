@@ -350,6 +350,7 @@ CMakeFiles/feature_extractor.dir/src/write_data.cpp.o: /mnt/meus_dados/Documento
   /mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/include/ExtractorAPI.h \
   /mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/include/FeatureStats.h \
   /mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/include/Pipeline.h \
+  /mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/include/problemSize.h \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
   /usr/include/asm-generic/errno-base.h \
@@ -531,11 +532,14 @@ CMakeFiles/feature_extractor.dir/src/write_data.cpp.o: /mnt/meus_dados/Documento
   /usr/include/c++/16/bits/stl_iterator_base_funcs.h \
   /usr/include/c++/16/bits/stl_iterator_base_types.h \
   /usr/include/c++/16/bits/stl_list.h \
+  /usr/include/c++/16/bits/stl_multiset.h \
   /usr/include/c++/16/bits/stl_numeric.h \
   /usr/include/c++/16/bits/stl_pair.h \
   /usr/include/c++/16/bits/stl_raw_storage_iter.h \
   /usr/include/c++/16/bits/stl_relops.h \
+  /usr/include/c++/16/bits/stl_set.h \
   /usr/include/c++/16/bits/stl_tempbuf.h \
+  /usr/include/c++/16/bits/stl_tree.h \
   /usr/include/c++/16/bits/stl_uninitialized.h \
   /usr/include/c++/16/bits/stl_vector.h \
   /usr/include/c++/16/bits/stream_iterator.h \
@@ -605,6 +609,7 @@ CMakeFiles/feature_extractor.dir/src/write_data.cpp.o: /mnt/meus_dados/Documento
   /usr/include/c++/16/pstl/glue_numeric_defs.h \
   /usr/include/c++/16/pstl/pstl_config.h \
   /usr/include/c++/16/ratio \
+  /usr/include/c++/16/set \
   /usr/include/c++/16/shared_mutex \
   /usr/include/c++/16/sstream \
   /usr/include/c++/16/stdexcept \
@@ -882,6 +887,10 @@ CMakeFiles/feature_extractor.dir/src/write_data.cpp.o: /mnt/meus_dados/Documento
 
 /usr/include/llvm/PassRegistry.h:
 
+/usr/include/llvm/PassInfo.h:
+
+/usr/include/llvm/Pass.h:
+
 /usr/include/c++/16/exception:
 
 /usr/include/c++/16/debug/debug.h:
@@ -1024,8 +1033,6 @@ CMakeFiles/feature_extractor.dir/src/write_data.cpp.o: /mnt/meus_dados/Documento
 
 /usr/include/c++/16/bits/basic_string.h:
 
-/usr/include/c++/16/bits/fs_fwd.h:
-
 /usr/include/c++/16/bits/basic_ios.h:
 
 /usr/include/c++/16/bits/allocated_ptr.h:
@@ -1073,8 +1080,6 @@ CMakeFiles/feature_extractor.dir/src/write_data.cpp.o: /mnt/meus_dados/Documento
 /usr/include/c++/16/bits/locale_classes.tcc:
 
 /usr/include/llvm/IR/ProfileSummary.h:
-
-/usr/include/llvm/IR/OperandTraits.h:
 
 /usr/include/bits/types/struct_sched_param.h:
 
@@ -1156,8 +1161,6 @@ CMakeFiles/feature_extractor.dir/src/write_data.cpp.o:
 
 /usr/include/llvm/ADT/PointerUnion.h:
 
-/usr/include/llvm/PassInfo.h:
-
 /usr/include/llvm/Support/Allocator.h:
 
 /usr/include/c++/16/bits/new_throw.h:
@@ -1206,6 +1209,10 @@ CMakeFiles/feature_extractor.dir/src/write_data.cpp.o:
 
 /usr/lib64/crt1.o:
 
+/usr/include/llvm/PassAnalysisSupport.h:
+
+/usr/include/llvm/IR/Constant.h:
+
 /usr/include/c++/16/bits/move.h:
 
 /usr/include/bits/types/idtype_t.h:
@@ -1245,10 +1252,6 @@ CMakeFiles/feature_extractor.dir/src/write_data.cpp.o:
 /usr/lib64/libc.so:
 
 /usr/lib/gcc/x86_64-redhat-linux/16/crtend.o:
-
-/usr/include/llvm/IR/Constant.h:
-
-/usr/include/llvm/PassAnalysisSupport.h:
 
 /mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/src/Compiler.cpp:
 
@@ -1464,6 +1467,10 @@ CMakeFiles/feature_extractor.dir/src/Compiler.cpp.o:
 
 /usr/include/c++/16/bits/stl_construct.h:
 
+/usr/include/llvm/IR/Value.def:
+
+/usr/include/bits/xopen_lim.h:
+
 /usr/include/bits/types/siginfo_t.h:
 
 /usr/include/bits/struct_rwlock.h:
@@ -1593,6 +1600,8 @@ CMakeFiles/feature_extractor.dir/src/Compiler.cpp.o:
 /usr/include/llvm/IR/Instruction.h:
 
 /usr/include/c++/16/tuple:
+
+/mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/include/problemSize.h:
 
 /usr/include/llvm/IR/Use.h:
 
@@ -1792,6 +1801,10 @@ CMakeFiles/feature_extractor.dir/src/Compiler.cpp.o:
 
 /usr/include/c++/16/optional:
 
+/usr/include/llvm/IR/OperandTraits.h:
+
+/usr/include/c++/16/bits/stl_multiset.h:
+
 /usr/include/llvm/IR/Intrinsics.h:
 
 /usr/include/c++/16/bits/stl_numeric.h:
@@ -1805,6 +1818,10 @@ CMakeFiles/feature_extractor.dir/src/Compiler.cpp.o:
 /usr/include/c++/16/bits/stl_iterator_base_types.h:
 
 /usr/include/c++/16/bits/stl_relops.h:
+
+/usr/include/c++/16/bits/stl_tree.h:
+
+/usr/include/llvm/IR/PassManagerInternal.h:
 
 /usr/include/llvm/IR/TrackingMDRef.h:
 
@@ -1838,6 +1855,12 @@ CMakeFiles/feature_extractor.dir/src/Compiler.cpp.o:
 
 /usr/include/c++/16/pstl/glue_numeric_defs.h:
 
+/usr/include/c++/16/bits/fs_fwd.h:
+
+/usr/include/c++/16/set:
+
+/usr/include/llvm/ADT/ADL.h:
+
 /usr/include/c++/16/tr1/beta_function.tcc:
 
 /usr/include/llvm/Support/ModRef.h:
@@ -1856,6 +1879,12 @@ CMakeFiles/feature_extractor.dir/src/Compiler.cpp.o:
 
 /usr/include/llvm-c/DataTypes.h:
 
+/usr/include/llvm/IR/Value.h:
+
+/usr/include/llvm/IR/GlobalObject.h:
+
+/usr/include/llvm-c/ExternC.h:
+
 /usr/include/llvm/PassSupport.h:
 
 /usr/lib64/libLLVMBinaryFormat.a:
@@ -1865,8 +1894,6 @@ CMakeFiles/feature_extractor.dir/src/Compiler.cpp.o:
 /usr/include/bits/types/struct_itimerspec.h:
 
 /usr/include/llvm/IR/InstrTypes.h:
-
-/usr/include/llvm/ADT/ADL.h:
 
 /usr/include/llvm/ADT/APFloat.h:
 
@@ -1934,6 +1961,8 @@ CMakeFiles/feature_extractor.dir/src/Compiler.cpp.o:
 
 /usr/include/asm/posix_types_64.h:
 
+/usr/include/c++/16/bits/stl_set.h:
+
 /usr/include/llvm/ADT/simple_ilist.h:
 
 /usr/include/llvm/Bitcode/BitcodeReader.h:
@@ -1998,20 +2027,6 @@ CMakeFiles/feature_extractor.dir/src/Compiler.cpp.o:
 
 /usr/include/llvm/IR/PassManager.h:
 
-/usr/include/llvm/IR/PassManagerInternal.h:
-
 /usr/include/llvm/IR/PseudoProbe.h:
 
 /usr/include/llvm/IR/User.h:
-
-/usr/include/bits/xopen_lim.h:
-
-/usr/include/llvm/IR/Value.def:
-
-/usr/include/llvm/IR/GlobalObject.h:
-
-/usr/include/llvm-c/ExternC.h:
-
-/usr/include/llvm/IR/Value.h:
-
-/usr/include/llvm/Pass.h:

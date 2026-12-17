@@ -345,4 +345,8 @@ CMakeFiles/feature_extractor.dir/src/write_data.cpp.o: \
  /usr/include/llvm/Support/MemoryBuffer.h \
  /mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/src/../include/Aggregates.h \
  /mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/src/../include/Aux.h \
- /mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/src/../include/DataWriter.h
+ /mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/src/../include/DataWriter.h \
+ /mnt/meus_dados/Documentos/Código/GitHub/UF/Pesquisa/Harmony/openCLFeatureExtract/src/../include/problemSize.h \
+ /usr/include/c++/16/set /usr/include/c++/16/bits/stl_tree.h \
+ /usr/include/c++/16/bits/stl_set.h \
+ /usr/include/c++/16/bits/stl_multiset.h

@@ -2,3 +2,6 @@ nbproject
 *.o
 *.out
 *.build
+
+# Remove samples
+res/data/*
